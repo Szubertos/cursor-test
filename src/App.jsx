@@ -21,9 +21,13 @@ export default function App() {
   const playbackRef = useRef(null)
 
   useEffect(() => {
+    console.log('App mounted, alarm API:', window.alarm)
     let active = true
     getSettings().then((next) => {
-      if (active) setSettings(next)
+      if (active) {
+        console.log('settings loaded:', next)
+        setSettings(next)
+      }
     })
     return () => {
       active = false
@@ -32,6 +36,7 @@ export default function App() {
 
   useEffect(() => {
     return onAlarm((event) => {
+      console.log('alarm event received', event)
       setSettings((prev) => (prev ? { ...prev, armed: false } : prev))
       if (event?.error) {
         setMessage(event.error)
@@ -69,7 +74,10 @@ export default function App() {
   async function chooseDesktopFolder() {
     const picked = await pickFolder()
     if (!picked?.folderLabel) return
-    updateSettings({ folderLabel: picked.folderLabel })
+    // Persist both label and absolute path so the alarm scheduler can find media
+    await saveSettings({ folderLabel: picked.folderLabel, folderPath: picked.folderPath })
+    // Update local state so UI reflects the change
+    setSettings((s) => ({ ...s, folderLabel: picked.folderLabel, folderPath: picked.folderPath }))
     setMessage('')
   }
 

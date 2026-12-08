@@ -29,6 +29,7 @@ export function normalizeSettings(raw) {
     time: normalizeTime(src.time),
     armed: Boolean(src.armed),
     folderLabel: typeof src.folderLabel === 'string' ? src.folderLabel : '',
+    folderPath: typeof src.folderPath === 'string' ? src.folderPath : '',
     rampMinutes: clampRamp(src.rampMinutes ?? defaultSettings.rampMinutes),
   }
 }

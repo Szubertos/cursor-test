@@ -40,6 +40,11 @@
   width: 8rem;
 }
 
+/* Highlight the time input when the alarm is armed */
+.armed-time {
+  background: #d4f4d4; /* light green */
+}
+
 .switch {
   display: flex;
   align-items: center;

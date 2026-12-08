@@ -7,7 +7,8 @@ export default function MoviePlayer({ src, label, rampMinutes, onStop }) {
   const [playError, setPlayError] = useState('')
 
   useEffect(() => {
-    const video = videoRef.current
+    const video = videoRef.current;
+    console.log('Video src:', src);
     if (!video) return undefined
 
     let stopped = false
@@ -25,13 +26,21 @@ export default function MoviePlayer({ src, label, rampMinutes, onStop }) {
       if (tick() >= 1) clearInterval(id)
     }, 250)
 
+    video.muted = true
+    video.autoplay = true
     video.play().then(
       () => {
-        if (!stopped) setPlayError('')
+        if (!stopped) {
+          setPlayError('')
+          console.log('Video started playing')
+        }
       },
       (error) => {
-        if (!stopped) setPlayError(error?.message || 'Playback failed')
-      },
+        if (!stopped) {
+          setPlayError(error?.message || 'Playback failed')
+          console.error('Video play error:', error)
+        }
+      }
     )
 
     return () => {

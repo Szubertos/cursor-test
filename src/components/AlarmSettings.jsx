@@ -45,6 +45,8 @@ export default function AlarmSettings({
           type="time"
           value={settings.time}
           onChange={(event) => onChange({ time: event.target.value })}
+          disabled={settings.armed}
+          className={settings.armed ? 'armed-time' : ''}
         />
       </label>
 
